@@ -1,6 +1,6 @@
 ---
 name: jacob-home-server
-description: "Operates Jacob's home server: Docker stacks, SOPS secrets, deploys, backups. Use whenever a task touches the home server or its repo — status or drift checks, debugging its services or networking, changing stacks or secrets, host config, media, router/DNS, Tailscale, Windows VM, restores, rebuilds — even if the user doesn't name the server. Do not SSH to it or edit the home-server repo without this skill. Not for Docker questions unrelated to Jacob's server."
+description: "Operates Jacob's home server: Docker stacks, SOPS secrets, deploys, backups. Use whenever a task touches the home server or its repo — status or drift checks, debugging its services or networking, changing stacks or secrets, host config, media, router/DNS, Tailscale, restores, rebuilds — even if the user doesn't name the server. Do not SSH to it or edit the home-server repo without this skill. Not for Docker questions unrelated to Jacob's server."
 ---
 
 # Jacob's home server
@@ -31,9 +31,8 @@ the configuration backup.
    explanation, not an unrequested restart, deploy, cleanup, or fix.
 
 Read [references/operations.md](references/operations.md) in full before a
-normal diagnosis or change. Read [references/recovery-and-vm.md](references/recovery-and-vm.md)
-in full before backup restoration, rebuild work, a rehearsal, or any Windows
-VM operation.
+normal diagnosis or change. Read [references/recovery.md](references/recovery.md)
+in full before backup restoration, rebuild work, or a rehearsal.
 
 ## Safety boundaries
 

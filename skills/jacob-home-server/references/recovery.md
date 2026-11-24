@@ -1,14 +1,13 @@
-# Recovery, rehearsal, and the Windows VM
+# Recovery and rehearsal
 
-Read this file before restoring backups, rebuilding a host, rehearsing a
-rebuild, or destroying/resetting the on-demand Windows VM.
+Read this file before restoring backups, rebuilding a host, or rehearsing a
+rebuild.
 
 ## Contents
 
 - Backup and restore
 - Production rebuild
 - Rebuild rehearsal
-- On-demand Windows VM
 
 ## Backup and restore
 
@@ -29,8 +28,8 @@ rebuild, or destroying/resetting the on-demand Windows VM.
   absolute paths under `/`, overwrites existing files, and verifies the
   restored data. Restoring configuration is a live destructive action; obtain
   explicit approval for the selected snapshot and target.
-- Media and the Windows disk are intentionally outside the restic backup. Do not
-  claim they are recoverable from B2. Confirm critical new service state was
+- Media is intentionally outside the restic backup. Do not claim it is
+  recoverable from B2. Confirm critical new service state was
   added to `host/data-layout.tsv` before calling a deployment complete.
 - Restore merges the fresh host's current SSH authorization key with the
   snapshot, then imports a RomM logical dump while only MariaDB is running and
@@ -88,30 +87,3 @@ to succeed before treating container restart-policy state as healthy.
   `/mnt/debian` recursively before running it again.
 - Treat a successful rehearsal as evidence only after restore verification,
   targeted endpoint checks, host health, and drift all pass.
-
-## On-demand Windows VM
-
-- Read `scripts/vm.sh`, `stacks/windows/compose.yaml`, and the Windows row in
-  `docs/services.md`. The `.on-demand` marker intentionally excludes it from
-  deploy-all, maintenance refresh, drift failures, and health paging.
-- Use `scripts/vm.sh on|off|logs|console` for normal control. Compose expands
-  required Windows credentials for every subcommand, including `off` and `ps`;
-  run all `vm.sh` Compose subcommands through the stack's SOPS environment, or
-  use `docker ps` for a read-only container check.
-- After enabling Windows features (Hyper-V, WSL), in-guest restarts can hang
-  at the UEFI boot-manager screen; recover with a graceful container
-  stop/start (full VM power cycle) instead, and verify SSH before continuing.
-- Docker Desktop inside the guest needs an interactive-session start, bounded
-  `docker info` polling, and console-context pulls of public base images —
-  its credential helper fails over SSH.
-- Elevated Windows accounts read `administrators_authorized_keys`, not the
-  per-user file; provision both key locations before demoting a temporary
-  admin. Write guest SCP destinations with forward slashes; keep PowerShell
-  paths native.
-- `scripts/vm.sh destroy` deletes the VM disk and requires explicit approval.
-  Do not equate “turn it off,” “reset a service,” or “remove a temporary user”
-  with permission to destroy the VM.
-- Let a temporary Windows user's first password login create its profile before
-  adding `authorized_keys`. Pre-creating the profile path can produce a suffixed
-  profile; if a deleted user's profile hive remains loaded, reboot the disposable
-  VM before CIM cleanup.
