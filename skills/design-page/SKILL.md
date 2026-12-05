@@ -22,10 +22,11 @@ two stops below.
 ## Rules that hold in every step
 
 - **Draw each thing where it happens.** A step sits in the lane of the
-  process, machine or person that does it, as the code shows. When a drawing
-  disagrees with the system, redraw it. A caption or note that explains the
-  difference is not a fix. If two modes differ in where work runs, the two
-  drawings differ in the same way.
+  process, machine or person that does it, as the code shows. When one
+  process does everything, lanes may instead say whose code runs. When a
+  drawing disagrees with the system, redraw it. A caption or note that
+  explains the difference is not a fix. If two modes differ in where work
+  runs, the two drawings differ in the same way.
 - **Every fact is a row with a basis.** Whatever the page shows about the
   system (a step, a message, a number, an excerpt) is a row in `facts.js`, and
   each row says where it comes from.
@@ -90,8 +91,14 @@ Show the owner the plan as a table and stop until they answer:
 
 ## Step 3: Fact tables
 
-Copy the kit to the page's folder (`cp -r assets/kit <repo>/docs/visual`) and
-replace its demo content. The kit's files:
+Copy the kit's contents into the page's folder and replace its demo content.
+Paths to `assets/` and `scripts/` are relative to this skill's folder.
+
+```bash
+mkdir -p <page> && cp -r <skill>/assets/kit/. <page>/
+```
+
+The kit's files:
 
 - `facts.js` holds `const FACTS = ` followed by strict JSON, and nothing else.
 - `app.js` draws the figures from `FACTS`. `kit.js` and `page.css` stay as
@@ -99,9 +106,11 @@ replace its demo content. The kit's files:
   styles at its end.
 
 Fill `facts.js` before drawing anything. Set `FACTS.page` (system, version,
-commit, and `root`, the path from the page folder to the repo). Give each
-section a key, and under it the tables its figure needs. Every object with an
-`id` is a row, and a row needs at least one basis:
+the commit you are reading, and `root`, the path from the page folder to the
+repo). Give each section a key, and under it the tables its figure needs.
+Facts that only prose states go in a `claims` table under the section's key,
+or under `intro` for the lede. Every object with an `id` is a row, and a row
+needs at least one basis:
 
 | Key | Use it when | Value |
 |---|---|---|
@@ -122,14 +131,17 @@ row without a basis.
 
 ## Step 4: The top figure, which the owner approves
 
-Read `references/figures.md`, then build the top figure from its rows.
+Read `references/figures.md` and `references/voice.md`, then build the top
+figure from its rows and write the paragraph above it.
+
+Give the figure a caption panel that answers the same three or four questions
+for every step, chosen for this system from: what happens, who does it or
+whose code it is, what it proves or how it fails, and what it leaves on disk.
 
 Before showing it, go through every lane, box, arrow and label against the
 rows. For each step ask which process the code runs it in, and check that the
-box is in that lane. Give the figure a caption panel that answers the same
-three or four questions for every step, chosen for this system from: what
-happens, who does it or whose code it is, what it proves or how it fails, and
-what it leaves on disk.
+box is in that lane. An arrow is a fact too: a row at one of its ends must
+cite the code that does that read, write or call.
 
 Run `uv run scripts/probe.py <page>` and fix what it finds. Then tell the
 owner how to open the page and stop until they answer. This figure sets the
@@ -138,10 +150,10 @@ other section.
 
 ## Step 5: The other figures, then the prose
 
-Build each remaining section from its rows. Read `references/voice.md` before
-writing any prose, then write the lede and each section's opening paragraph.
-A paragraph may say only what rows say; when you want a sentence that no row
-supports, add the row with its basis first, or drop the sentence.
+Build each remaining section from its rows, then write the lede and each
+section's opening paragraph. A paragraph may say only what rows say; when you
+want a sentence that no row supports, add the row to that section's `claims`
+first, with its basis, or drop the sentence.
 
 `Kit.footer` writes the footer from `FACTS`. Do not write a list of what is
 real by hand.
@@ -156,7 +168,8 @@ real by hand.
    sentence.
 3. Run `check_facts.py`, then `probe.py`, then the repo's own checks for the
    files you changed.
-4. Set `FACTS.page.commit` to the commit you checked against.
+4. If the repo has moved since Step 3, set `FACTS.page.commit` to the commit
+   you checked against.
 5. Tell the owner what the page covers, what is made up, and that nobody has
    judged its look but them.
 
@@ -208,4 +221,5 @@ process.
   home server, set `PLAYWRIGHT_BROWSERS_PATH=~/.cache/arcade/pw-browsers`.
 - `references/figures.md`: **read** before building the first figure: the
   kit's helpers, the kinds of figure and when each fits, roles, and phones.
-- `references/voice.md`: **read** before writing prose.
+- `references/voice.md`: **read** before writing any prose, the first time at
+  Step 4.

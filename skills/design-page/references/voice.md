@@ -31,4 +31,5 @@ Also:
   the paragraph above.
 
 Before handing over, search the page for " — ", for a colon followed by a
-short clause, and for "?". Rewrite each one you find in prose.
+short clause, and for "?". Rewrite each aside, reveal and question you find.
+A colon that introduces a list or an example stays.

@@ -12,7 +12,8 @@ slider in <main>, and after each one looks for:
   - the page scrolling sideways
   - SVG text that falls outside its drawing
   - text that spills out of a button, a node or a tag
-  - nodes of one lanes figure that overlap
+  - boxes of one lanes figure that overlap, an arrow that runs behind a box,
+    and lane text that sits under a box
   - a bundled font that failed to load
 
 It takes no screenshots and judges nothing about how the page looks. Exit 1 if
@@ -33,7 +34,8 @@ from playwright.sync_api import Browser, Error, Playwright, sync_playwright
 USE_EVERY_CONTROL = """
 async () => {
   const found = new Map(), main = document.querySelector('main') || document.body;
-  const name = el => (el.id ? '#' + el.id : el.getAttribute('data-step') || el.textContent.trim().slice(0, 40) || el.tagName.toLowerCase());
+  const name = el => (el.id ? '#' + el.id : el.getAttribute('data-step') || el.getAttribute('data-thing') || el.textContent.trim().slice(0, 40) || el.tagName.toLowerCase());
+  const hit = (p, q) => p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 1 && q.top < p.bottom - 1;
   const note = (what, after) => { if (!found.has(what)) found.set(what, after); };
   const look = after => {
     const root = document.documentElement;
@@ -50,10 +52,24 @@ async () => {
       if (el.clientWidth && el.scrollWidth > el.clientWidth + 1) note(`text spills out of ${name(el)}`, after);
     }
     for (const fig of main.querySelectorAll('.lanes:not(.list)')) {
-      const nodes = [...fig.querySelectorAll('.node')].map(n => [name(n), n.getBoundingClientRect()]);
-      for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
-        const [a, p] = nodes[i], [b, q] = nodes[j];
-        if (p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 1 && q.top < p.bottom - 1) note(`nodes overlap: ${a} and ${b}`, after);
+      const boxes = [...fig.querySelectorAll('.node, .thing')].map(n => [name(n), n.getBoundingClientRect()]);
+      for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+        if (hit(boxes[i][1], boxes[j][1])) note(`boxes overlap: ${boxes[i][0]} and ${boxes[j][0]}`, after);
+      }
+      const o = fig.getBoundingClientRect();
+      for (const path of fig.querySelectorAll('svg.wires > path')) {
+        const pts = (path.getAttribute('d').match(/-?[\d.]+ -?[\d.]+/g) || []).map(p => p.split(' ').map(Number));
+        for (let i = 1; i < pts.length; i++) {
+          const [x1, y1] = pts[i - 1], [x2, y2] = pts[i];
+          const seg = { left: Math.min(x1, x2) + o.left - 1, right: Math.max(x1, x2) + o.left + 1, top: Math.min(y1, y2) + o.top - 1, bottom: Math.max(y1, y2) + o.top + 1 };
+          for (const [n, q] of boxes) if (hit(seg, q)) note(`an arrow runs behind ${n}`, after);
+        }
+      }
+      for (const label of fig.querySelectorAll('.lane b, .lane small')) {
+        const range = document.createRange();
+        range.selectNodeContents(label);
+        const q = range.getBoundingClientRect();
+        for (const [n, p] of boxes) if (q.width && hit(q, p)) note(`lane text "${label.textContent.trim().slice(0, 30)}" sits under ${n}`, after);
       }
     }
   };

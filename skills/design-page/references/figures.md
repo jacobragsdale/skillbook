@@ -17,8 +17,8 @@ the comments of `kit.js`; this file says when to use what.
 ```html
 <figure class="fig">
   <div class="fig-bar"><span class="t"></span> controls </div>
-  <div class="fig-body"><div id="runfig" role="group" aria-label="One sentence that says what the drawing shows."></div></div>
-  <figcaption style="min-height:9.5em"></figcaption>
+  <div class="fig-body"><div id="runfig"></div></div>
+  <figcaption></figcaption>
 </figure>
 ```
 
@@ -32,7 +32,11 @@ the largest source of rework on the first page built this way. Use `Kit.svg`
 only for a drawing with no boxes of text, such as a chart.
 
 Text from a row goes through `Kit.md`, which turns `` `backticks` `` into code
-and escapes the rest.
+and escapes the rest. A real message that holds a backtick of its own goes in
+double backticks, so that it can be shown as the tool prints it.
+
+`Kit.lanes` writes the drawing's `aria-label` from its rows. For a drawing you
+build by hand, write the label from the rows too, in one or two sentences.
 
 ## Kinds of figure
 
@@ -53,7 +57,15 @@ Each has been built once and worked. Pick by the shape of the facts.
 
 A stepper's caption answers the same questions for every step. That is what
 makes a figure worth stepping through: the reader learns the questions once
-and compares the answers.
+and compares the answers. The first question gets a wide column and the
+others narrow ones, so put the longest answer first and keep the rest under
+about 150 characters. The stepper keeps the caption as tall as its tallest
+step.
+
+A lanes figure holds about nine steps across. With more, group steps or split
+the figure in two. When an arrow would run behind a box, give that edge
+`"leave": "v"`, or move the box to another column; `probe.py` reports an arrow
+behind a box.
 
 A worked example that recomputes in the page copies the system's rule into
 JavaScript. That copy is a claim like any other. Keep it to a few lines, give
@@ -67,8 +79,8 @@ switch and redraw. Do not draw one mode and describe the other.
 
 A role is a distinction the reader needs in every figure, such as whose code
 runs or where data rests. Choose at most three, plus red for "rejected or
-failed". Name them in the THEME block of `page.css` and show them in the key
-under the lede and in the rail. Put `data-role="NAME"` on a lane, node, tag or
+failed". Name them in the THEME block of `page.css` and list the ones the
+page uses in the key under the lede; the rail's key is copied from it. Put `data-role="NAME"` on a lane, node, tag or
 edge to colour it.
 
 If something would get a colour that is not one of the page's roles, leave it
@@ -90,8 +102,8 @@ neutral. Selection, hover and controls are always neutral.
 
 - The bundled Inter is a Latin subset with no arrow glyphs. Draw arrows; do
   not type them.
-- A caption that changes height makes the page jump. Reserve its tallest
-  state with `min-height` on the `<figcaption>`.
+- A caption that changes height makes the page jump. `Kit.stepper` prevents
+  it; a caption you fill by hand needs a `min-height` of its tallest state.
 - An `id` used for a control also matched the `<body>`, and a slider read as
   `NaN`. Keep ids unique across the page.
 - A colour used for something outside its role (amber on an exit code) reads
