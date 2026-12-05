@@ -1,5 +1,5 @@
 const FACTS = {
-  "page": {"system": "the design-page fact check", "version": "1", "commit": "", "root": "../.."},
+  "page": {"system": "the design-page fact check", "version": "1", "commit": "2848fb2", "root": "../.."},
 
   "check": {
     "lanes": [
