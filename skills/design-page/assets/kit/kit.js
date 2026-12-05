@@ -17,7 +17,8 @@ const Kit = (() => {
 
   /* Arrows drawn over a box of HTML elements. `edges` is a list of [from, to, opts]; from and to are elements or
      selectors inside `box`, and opts may give a role, a label, or dash: true. An arrow leaves sideways and arrives
-     from above or below when the two ends sit in different rows. The box needs position: relative. */
+     from above or below when the two ends sit in different rows, and arrows that meet one side of one box are
+     spread apart. The box needs position: relative. */
   let marks = 0;
   function wires(box, edges) {
     let svg = $(":scope > svg.wires", box);
@@ -25,17 +26,27 @@ const Kit = (() => {
     const draw = () => {
       const o = box.getBoundingClientRect();
       const at = e => { const r = (typeof e === "string" ? $(e, box) : e).getBoundingClientRect(); return { l: r.left - o.left, r: r.right - o.left, t: r.top - o.top, b: r.bottom - o.top, x: r.left - o.left + r.width / 2, y: r.top - o.top + r.height / 2, h: r.height }; };
-      svg.innerHTML = edges.map(([from, to, opt = {}]) => {
-        const a = at(from), b = at(to), gap = 4, id = `w${marks++}`;
-        let pts;
-        if (Math.abs(a.y - b.y) < Math.min(a.h, b.h) / 2) pts = b.x > a.x ? [[a.r + gap, a.y], [b.l - gap, a.y]] : [[a.l - gap, a.y], [b.r + gap, a.y]];
-        else if (b.x > a.l && b.x < a.r) pts = b.y > a.y ? [[b.x, a.b + gap], [b.x, b.t - gap]] : [[b.x, a.t - gap], [b.x, b.b + gap]];
-        else pts = [[b.x > a.x ? a.r + gap : a.l - gap, a.y], [b.x, a.y], [b.x, b.y > a.y ? b.t - gap : b.b + gap]];
+      /* work out each arrow's shape, then spread the arrows that meet one side of one box so none hides another */
+      const sides = new Map(), slot = (el, side, i) => { const k = sides.get(el) || sides.set(el, {}).get(el); (k[side] = k[side] || []).push(i); return [el, side]; };
+      const el = e => (typeof e === "string" ? $(e, box) : e);
+      const routes = edges.map(([from, to, opt = {}], i) => {
+        const A = el(from), B = el(to), a = at(A), b = at(B), down = b.y > a.y;
+        if (Math.abs(a.y - b.y) < Math.min(a.h, b.h) / 2) return { kind: "h", a, b, opt, ends: [] };
+        if (b.x > a.l && b.x < a.r) return { kind: "v", a, b, opt, down, ends: [slot(A, down ? "b" : "t", i), slot(B, down ? "t" : "b", i)] };
+        return { kind: "l", a, b, opt, down, ends: [slot(B, down ? "t" : "b", i)] };
+      });
+      const shift = (r, i) => Math.max(0, ...r.ends.map(([e, side]) => sides.get(e)[side].length)) < 2 ? 0
+        : r.ends.map(([e, side]) => { const g = sides.get(e)[side]; return (g.indexOf(i) - (g.length - 1) / 2) * 22; }).sort((p, q) => Math.abs(q) - Math.abs(p))[0];
+      svg.innerHTML = routes.map(({ kind, a, b, opt, down }, i) => {
+        const gap = 4, id = `w${marks++}`, x = b.x + (kind === "h" ? 0 : shift(routes[i], i));
+        const pts = kind === "h" ? (b.x > a.x ? [[a.r + gap, a.y], [b.l - gap, a.y]] : [[a.l - gap, a.y], [b.r + gap, a.y]])
+          : kind === "v" ? (down ? [[x, a.b + gap], [x, b.t - gap]] : [[x, a.t - gap], [x, b.b + gap]])
+          : [[b.x > a.x ? a.r + gap : a.l - gap, a.y], [x, a.y], [x, down ? b.t - gap : b.b + gap]];
         const d = pts.map((p, i) => (i ? "L" : "M") + p.map(n => Math.round(n * 10) / 10).join(" ")).join("");
         const role = opt.role ? ` data-role="${esc(opt.role)}"` : "", mid = pts[Math.floor((pts.length - 1) / 2)], end = pts[Math.floor((pts.length - 1) / 2) + 1];
         return `<marker id="${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .5L8 4L0 7.5z"${role}/></marker>`
           + `<path d="${d}"${role} marker-end="url(#${id})"${opt.dash ? ' stroke-dasharray="4 3"' : ""}/>`
-          + (opt.label ? `<text x="${(mid[0] + end[0]) / 2 + (mid[0] === end[0] ? 7 : 0)}" y="${(mid[1] + end[1]) / 2 - (mid[0] === end[0] ? 0 : 6)}" text-anchor="${mid[0] === end[0] ? "start" : "middle"}">${esc(opt.label)}</text>` : "");
+          + (opt.label ? `<text x="${(mid[0] + end[0]) / 2 + (mid[0] === end[0] ? 7 : 0)}" y="${(mid[1] + end[1]) / 2 - (mid[0] === end[0] ? -4 : 6)}" text-anchor="${mid[0] === end[0] ? "start" : "middle"}">${esc(opt.label)}</text>` : "");
       }).join("");
     };
     new ResizeObserver(draw).observe(box);
