@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The fact check in pictures</title>
+<link rel="stylesheet" href="page.css">
+</head>
+<body id="start">
+<div class="shell">
+
+<nav class="rail" aria-label="Sections">
+<a class="brand" href="#start">The fact check <span>in pictures</span></a>
+<div class="toc" id="toc">
+<a href="#check">One check</a>
+<a href="#bases">Where a row comes from</a>
+</div>
+<ul class="key" aria-label="Colour key">
+<li data-role="page">The page's own files</li>
+<li data-role="check">The script</li>
+<li data-role="repo">The described repo</li>
+<li data-role="bad">Stale or missing</li>
+</ul>
+</nav>
+
+<main>
+<header>
+<p class="ver">Kit version 1</p>
+<h1>The fact check in pictures</h1>
+<p class="lede">A design page keeps its facts in one file, and each fact names the place in the code it came from. A script checks that those places still say what the page quotes. This page is the kit's starting point, and it describes that script.</p>
+<ul class="key" aria-label="Colour key">
+<li data-role="page">The page's own files</li>
+<li data-role="check">The script</li>
+<li data-role="repo">The described repo</li>
+<li data-role="bad">Stale or missing</li>
+</ul>
+</header>
+
+<section id="check">
+<h2>One check</h2>
+<p>The script runs every step itself. It reads the page's facts, then reads the repo the page describes, and it writes nothing. Select a step to see what it does.</p>
+<figure class="fig gap">
+<div class="fig-bar"><span class="t"></span><button class="btn" data-go="back">Back</button><button class="btn" data-go="next">Next</button><button class="btn" data-go="play">Play</button></div>
+<div class="fig-body"><div id="checkfig" role="group" aria-label="Six steps of one check, all run by the script. It reads the facts from facts.js in the page folder, finds the rows, requires a basis for each, looks up each quote in the cited files of the described repo, lists the files git says have changed since the stamped commit, then reports."></div></div>
+<figcaption style="min-height:9.5em"></figcaption>
+</figure>
+</section>
+
+<section id="bases">
+<h2>Where a row comes from</h2>
+<p>Every row states its basis with one of four keys. A row may have more than one.</p>
+<div class="scroll gap"><table class="cards" id="bases-table"><thead><tr><th>Key</th><th>Means</th><th>Example</th><th>The check</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<footer></footer>
+</main>
+</div>
+<script src="facts.js"></script>
+<script src="kit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
