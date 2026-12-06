@@ -34,6 +34,7 @@ Each skill is a folder under [`skills/`](skills/) whose name matches the
 | [`rust-tui`](skills/rust-tui/SKILL.md) | Scaffold and extend mouse-first ratatui + crossterm terminal apps in the house style. |
 | [`to-questionnaire`](skills/to-questionnaire/SKILL.md) | Turn questions the user can't answer into a Markdown questionnaire for the person who can. Adapted from [Matt Pocock's skills](https://github.com/mattpocock/skills) (MIT). |
 | [`typescript-standards`](skills/typescript-standards/SKILL.md) | Apply strict TypeScript, Angular, ESLint, template, API, async, and runtime-validation standards. |
+| [`winbox`](skills/winbox/SKILL.md) | Smoke-test Windows, WSL, and GUI software on `winbox` (Jacob's Citrix VDI mock PC) via the `winbox` CLI. |
 | [`write-diataxis-docs`](skills/write-diataxis-docs/SKILL.md) | Write and audit technical documentation as tutorials, how-to guides, reference, or explanation. |
 
 Skills are model-invocable by default through their descriptions.
