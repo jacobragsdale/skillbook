@@ -47,9 +47,8 @@ _decisions_ are the user's: put each to them and wait.
 Some decisions need knowledge the user doesn't hold: a business owner's rule,
 another team's system, a vendor's limit. When the user answers "I don't know"
 or "I'd have to ask X", mark that branch **parked**, note who can answer it,
-and keep grilling the rest of the tree. At the end, offer the
-`to-questionnaire` skill for the parked questions, one questionnaire per
-person.
+and keep grilling the rest of the tree. At the end, list the parked
+questions grouped by who can answer them.
 
 The session is done when the frontier is empty: every branch visited or
 parked, nothing left silently assumed. Do not act on it until the user

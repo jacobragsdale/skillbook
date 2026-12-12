@@ -15,31 +15,17 @@ Each skill is a folder under [`skills/`](skills/) whose name matches the
 
 | Skill | Purpose |
 | --- | --- |
-| [`api-cli`](skills/api-cli/SKILL.md) | Generate agent-first Python CLIs from OpenAPI, Swagger, and AsyncAPI specs: search-first discovery, compact help, trimmed JSON output, and bounded websocket streams. |
-| [`capture-app-context`](skills/capture-app-context/SKILL.md) | Write a repo's operational context (`/capture-app-context` only): environments, logs, databases, AKS workloads, jobs, and outside systems, confirmed read-only through agent-cli, into `docs/app-context.md`. |
 | [`design-page`](skills/design-page/SKILL.md) | Build a design page for a system: one self-contained web page of interactive figures, drawn from fact tables that cite the code, with a kit (styles, figure helpers, fonts), a fact check and a page probe. |
-| [`diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md) | Diagnose hard bugs and regressions: a red repro loop before any theory, ranked falsifiable hypotheses, and a fix at a correct seam with a regression test. Adapted from [Matt Pocock's skills](https://github.com/mattpocock/skills) (MIT). |
-| [`grilling`](skills/grilling/SKILL.md) | Grill the user on a plan, design, or decision a round at a time until nothing is left assumed; parked questions go to `to-questionnaire`. Adapted from [Matt Pocock's skills](https://github.com/mattpocock/skills) (MIT). |
-| [`handoff`](skills/handoff/SKILL.md) | Write a handoff document from live repo state so a fresh agent session can continue the work. Adapted from [Matt Pocock's skills](https://github.com/mattpocock/skills) (MIT). |
+| [`grilling`](skills/grilling/SKILL.md) | Grill the user on a plan, design, or decision a round at a time until nothing is left assumed. Adapted from [Matt Pocock's skills](https://github.com/mattpocock/skills) (MIT). |
 | [`home-repo`](skills/home-repo/SKILL.md) | Set up a private home repo for an engineering manager: AGENTS.md pointers to every work repo, cross-repo skills and docs, and verified ADO views of their own and the team's work, decided through grilling rounds. Adapted from Matt Pocock's "The Home Repo Pattern" (aihero.dev). |
 | [`jacob-create-skill`](skills/jacob-create-skill/SKILL.md) | Create, improve, scaffold, and validate reusable agent skills. |
 | [`jacob-email`](skills/jacob-email/SKILL.md) | Search, read, archive, label, and draft Jacob's Proton Mail through the home server's Bridge (`pmail`); never sends. |
 | [`jacob-home-server`](skills/jacob-home-server/SKILL.md) | Operate the home server: Docker stacks, SOPS secrets, deployments, backups, media, networking, and recovery. |
-| [`perf-tune`](skills/perf-tune/SKILL.md) | Profile-driven performance tuning (`/perf-tune` only): a ranked speedup plan, then approved changes proven by interleaved A/B benchmarks with identical output. |
-| [`polish`](skills/polish/SKILL.md) | Run a multi-agent polish pass (`/polish` only): seven review lenses, a verified plan of small improvements, then implement the approved items. |
-| [`python-testing`](skills/python-testing/SKILL.md) | Design and review pytest tests, fixtures, and pandas test data. |
-| [`qa-analyst`](skills/qa-analyst/SKILL.md) | Act as analyst and QA tester for a financial-software change (`/qa-analyst` only): clarified spec, frozen test plan, parity testing in QA, and a sealed evidence pack for the ticket. |
-| [`retro`](skills/retro/SKILL.md) | Session retro (`/retro` only): digest a Claude Code or pi transcript, classify agent mistakes, and fix each at the highest level that works, words last. Merged from [Matt Pocock's](https://github.com/mattpocock/skills) `retro` and [pstack's](https://github.com/cursor/plugins/tree/main/pstack) `correct` (both MIT). |
-| [`rust-tui`](skills/rust-tui/SKILL.md) | Scaffold and extend mouse-first ratatui + crossterm terminal apps in the house style. |
-| [`to-questionnaire`](skills/to-questionnaire/SKILL.md) | Turn questions the user can't answer into a Markdown questionnaire for the person who can. Adapted from [Matt Pocock's skills](https://github.com/mattpocock/skills) (MIT). |
-| [`typescript-standards`](skills/typescript-standards/SKILL.md) | Apply strict TypeScript, Angular, ESLint, template, API, async, and runtime-validation standards. |
 | [`winbox`](skills/winbox/SKILL.md) | Smoke-test Windows, WSL, and GUI software on `winbox` (Jacob's Citrix VDI mock PC) via the `winbox` CLI. |
-| [`write-diataxis-docs`](skills/write-diataxis-docs/SKILL.md) | Write and audit technical documentation as tutorials, how-to guides, reference, or explanation. |
 
 Skills are model-invocable by default through their descriptions.
-`jacob-create-skill` and `capture-app-context` set
-`disable-model-invocation: true`: they stay out of the model's context and run
-only when invoked by name (`/jacob-create-skill`, `/capture-app-context`).
+`jacob-create-skill` sets `disable-model-invocation: true`: it stays out of the
+model's context and runs only when invoked by name (`/jacob-create-skill`).
 
 ## Install the skills
 
@@ -49,7 +35,7 @@ makes an edit here live at once:
 ```bash
 for dir in ~/.claude/skills ~/.agents/skills; do
   mkdir -p "$dir"
-  ln -sfn "$PWD/skills/python-testing" "$dir/python-testing"
+  ln -sfn "$PWD/skills/grilling" "$dir/grilling"
 done
 ```
 
