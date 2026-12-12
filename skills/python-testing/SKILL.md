@@ -1,12 +1,12 @@
 ---
 name: python-testing
-description: "Design and review Python tests: pytest, fixtures, pandas test data. Use when writing, reviewing, or debugging Python tests or coverage — even if unrequested. Not for implementation, typing, or Ruff config; use python-standards."
+description: "Design and review Python tests: pytest, fixtures, pandas test data. Use when writing, reviewing, or debugging Python tests or coverage — even if unrequested. Not for implementation, typing, or Ruff config."
 ---
 
 # Python testing house standard
 
 Decide what to test, then build the smallest test data that states the case.
-Implementation, typing, and tooling configuration belong to `python-standards`;
+Implementation, typing, and tooling configuration are out of scope;
 this skill covers test design, pytest setup, and test data only.
 
 These rules replace default test-writing habits. Specifically: do not reach for
@@ -39,7 +39,7 @@ batch job:
       output equals the first and the row count does not grow.
 - [ ] **Partition isolation** — writing partition B leaves partition A intact.
 - [ ] **Merge cardinality** — feed a duplicated key to each merge and assert it
-      raises. `validate=` is required by `python-standards`; this is the test
+      raises. Every merge should pass `validate=`; this is the test
       that proves it is actually wired to the right cardinality.
 - [ ] **Output gate** — a zero-row result fails unless allow-empty was passed.
 - [ ] **Atomic publish** — when validation fails mid-write, the destination is

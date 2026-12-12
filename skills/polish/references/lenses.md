@@ -54,7 +54,7 @@ Hard rules:
   result. A padded list is a bad one.
 - Apply the repository's own conventions (AGENTS.md, CLAUDE.md,
   CONTRIBUTING, linter config). If a house-standards skill fits the stack
-  (for example python-standards or typescript-standards), load it and
+  (for example typescript-standards), load it and
   apply it.
 
 Reply in exactly this format and nothing else:

@@ -24,8 +24,7 @@ Rules:
   field). Add `disable-model-invocation: true` only for skills that must
   never fire on their own.
 - Keep the skill count low. Fold new material into an existing skill
-  (`python-standards` for Python implementation or tooling) before
-  creating a new one.
+  before creating a new one.
 - All bundled Python is a single file with a PEP 723 `# /// script` header,
   runnable via `uv run` with no environment setup.
 - **Git workflow:** work directly on main, commit at every working
