@@ -15,6 +15,7 @@ Each skill is a folder under [`skills/`](skills/) whose name matches the
 
 | Skill | Purpose |
 | --- | --- |
+| [`agent-router`](skills/agent-router/SKILL.md) | Route delegated agent tasks to Fable, Opus, Astra or Neon (via `claude`, `codex`, `agy`) by task fit and live subscription quota, and launch them in Rex tabs. |
 | [`design-page`](skills/design-page/SKILL.md) | Build a design page for a system: one self-contained web page of interactive figures, drawn from fact tables that cite the code, with a kit (styles, figure helpers, fonts), a fact check and a page probe. |
 | [`grilling`](skills/grilling/SKILL.md) | Grill the user on a plan, design, or decision a round at a time until nothing is left assumed. Adapted from [Matt Pocock's skills](https://github.com/mattpocock/skills) (MIT). |
 | [`home-repo`](skills/home-repo/SKILL.md) | Set up a private home repo for an engineering manager: AGENTS.md pointers to every work repo, cross-repo skills and docs, and verified ADO views of their own and the team's work, decided through grilling rounds. Adapted from Matt Pocock's "The Home Repo Pattern" (aihero.dev). |
